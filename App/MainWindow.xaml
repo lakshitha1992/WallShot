@@ -1,0 +1,33 @@
+<Window x:Class="WallShot.MainWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="WallShot">
+  <Grid x:Name="Root" Padding="20" RowSpacing="14" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel Spacing="10">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBox x:Name="ServerBox" Width="300" PlaceholderText="Server address"/>
+        <Button Content="Load wallpapers" Click="Load_Click"/>
+        <Button Content="Upload" Click="Upload_Click"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <ToggleSwitch x:Name="CalendarSwitch" OnContent="Calendar on" OffContent="Calendar off" Toggled="Calendar_Changed"/>
+        <ComboBox x:Name="CornerBox" SelectionChanged="Calendar_Changed">
+          <x:String>Top left</x:String><x:String>Top right</x:String>
+          <x:String>Bottom left</x:String><x:String>Bottom right</x:String>
+        </ComboBox>
+      </StackPanel>
+    </StackPanel>
+    <GridView x:Name="Gallery" Grid.Row="1">
+      <GridView.ItemTemplate>
+        <DataTemplate>
+          <Image Source="{Binding Thumb}" Width="256" Height="144" Stretch="UniformToFill"/>
+        </DataTemplate>
+      </GridView.ItemTemplate>
+    </GridView>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+      <Button Content="Apply" Style="{StaticResource AccentButtonStyle}" Click="Apply_Click"/>
+      <Button Content="Download" Click="Download_Click"/>
+      <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap"/>
+    </StackPanel>
+  </Grid>
+</Window>
